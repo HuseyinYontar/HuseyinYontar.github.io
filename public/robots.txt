@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://huseyinyontar.github.io/sitemap-index.xml
