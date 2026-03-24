@@ -22,7 +22,10 @@ export const cvData = {
             date: "January 2026 - Present",
             title: "Intern",
             institution: "HubX",
-            details: ["Working on the development of a new product"]
+            details: ["Conducted research and development on generative AI models to create pipelines.",
+                "Developed full-stack tests, including isolated backend unit tests and frontend state transitions.",
+                "Contributed to the development and performance optimization of web applications.",
+            ]
         },
         {
             date: "April 2025 - Present",
