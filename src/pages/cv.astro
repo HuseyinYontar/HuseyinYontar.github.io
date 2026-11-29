@@ -38,15 +38,32 @@ import { cvData } from '../data/cv';
           {cvData.experience.map((item) => (
             <div class="cv-item">
               <div class="cv-date">{item.date}</div>
-              <div class="cv-content">
-                <h3>{item.title}</h3>
-                <p class="cv-institution">{item.institution}</p>
-                {item.details && item.details.length > 0 && (
-                  <ul>
-                    {item.details.map((detail) => <li set:html={detail} />)}
-                  </ul>
-                )}
-              </div>
+              {item.roles ? (
+                <div class="cv-content">
+                  <h3>{item.institution}</h3>
+                  {item.roles.map((role) => (
+                    <div class="cv-role">
+                      <h4>{role.title}</h4>
+                      <p class="cv-role-date">{role.date}</p>
+                      {role.details && role.details.length > 0 && (
+                        <ul>
+                          {role.details.map((detail) => <li set:html={detail} />)}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div class="cv-content">
+                  <h3>{item.title}</h3>
+                  <p class="cv-institution">{item.institution}</p>
+                  {item.details && item.details.length > 0 && (
+                    <ul>
+                      {item.details.map((detail) => <li set:html={detail} />)}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -107,12 +124,6 @@ import { cvData } from '../data/cv';
 
   .cv-header h1 {
     margin-bottom: 0;
-  }
-
-  .cv-actions .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--spacing-sm);
   }
 
   .cv-section {
@@ -191,20 +202,40 @@ import { cvData } from '../data/cv';
     margin-bottom: var(--spacing-xs);
   }
 
+  .cv-role {
+    margin-top: var(--spacing-md);
+    padding-left: var(--spacing-md);
+    border-left: 2px solid var(--color-border);
+  }
+
+  .cv-role h4 {
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    color: var(--color-accent);
+    margin-bottom: 0;
+  }
+
+  .cv-role-date {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* Two-column grid: the label column sizes to the longest label,
+     so every value starts at the same x. */
   .skills-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: var(--spacing-lg);
+    row-gap: var(--spacing-sm);
   }
 
   .skill-row {
-    display: flex;
-    gap: var(--spacing-md);
+    display: contents;
   }
 
   .skill-label {
     font-weight: 600;
-    min-width: 100px;
     color: var(--color-text);
   }
 
@@ -230,13 +261,14 @@ import { cvData } from '../data/cv';
       align-items: flex-start;
     }
 
-    .skill-row {
-      flex-direction: column;
-      gap: var(--spacing-xs);
+    /* Stack label above value on phones */
+    .skills-list {
+      grid-template-columns: 1fr;
+      row-gap: 0;
     }
 
-    .skill-label {
-      min-width: auto;
+    .skill-value {
+      margin-bottom: var(--spacing-sm);
     }
   }
 </style>

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Music | Huseyin Yontar" description="Music I enjoy listening to - playlists and favorite tracks.">
+<BaseLayout title="Music | Hüseyin Yontar" description="Music I enjoy listening to - playlists and favorite tracks.">
   <article class="music-page">
     <h1>Music</h1>
     <p class="text-muted" style="margin-bottom: var(--spacing-xl);">
@@ -31,6 +31,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="spotify-embed">
         <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/2QgGoL5VSQhPHudTObS7zK?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
+      </div>
     </section>
   </article>
 </BaseLayout>
@@ -40,24 +41,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     max-width: 100%;
   }
 
-  .intro-text {
-    font-size: 1.1rem;
-    color: var(--color-text-muted);
-    margin-bottom: var(--spacing-lg);
-  }
-
   .music-section {
     margin-bottom: var(--spacing-2xl);
-  }
-
-  .music-section h2 {
-    margin-bottom: var(--spacing-sm);
-  }
-
-  .section-desc {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-    margin-bottom: var(--spacing-lg);
   }
 
   .spotify-grid {

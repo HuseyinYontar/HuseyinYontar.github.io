@@ -249,6 +249,20 @@ img {
   transition: color var(--transition-fast);
 }
 
+.nav-label-short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .nav-label-long {
+    display: none;
+  }
+
+  .nav-label-short {
+    display: inline;
+  }
+}
+
 .nav-link:hover,
 .nav-link.active {
   color: var(--color-accent);

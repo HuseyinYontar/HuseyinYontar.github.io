@@ -1,5 +1,8 @@
 ---
-const currentYear = new Date().getFullYear();
+// Both values are taken at build time, so every deploy refreshes them.
+const buildDate = new Date();
+const currentYear = buildDate.getFullYear();
+const lastUpdated = buildDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 ---
 
 <footer class="footer">
@@ -24,6 +27,6 @@ const currentYear = new Date().getFullYear();
         </svg>
       </a>
     </div>
-    <p>&copy; {currentYear} Hüseyin Yontar | Last Updated: March 2026</p>
+    <p>&copy; {currentYear} Hüseyin Yontar | Last Updated: {lastUpdated}</p>
   </div>
 </footer>

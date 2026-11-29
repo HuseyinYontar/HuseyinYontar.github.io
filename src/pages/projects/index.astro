@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
+import { publications } from '../../data/publications';
+
+const MY_NAME = 'Hüseyin Yontar';
 
 // Sort by date (newest first)
 const sortedProjects = [...projects].sort((a, b) => 
@@ -8,13 +11,61 @@ const sortedProjects = [...projects].sort((a, b) =>
 );
 ---
 
-<BaseLayout title="Projects | Hüseyin Yontar" description="Explore my portfolio of projects and open source work.">
-  <h1>Projects</h1>
-  <p class="text-muted" style="margin-bottom: var(--spacing-xl);">
-    A collection of projects I've worked on.
+<BaseLayout title="Projects & Publications | Hüseyin Yontar" description="Projects I've worked on and research I've published.">
+  <h1>Projects &amp; Publications</h1>
+  <p class="page-intro">
+    Projects I've worked on and research I've published.
   </p>
-  <hr />
 
+  {publications.length > 0 && (
+    <section class="page-section">
+      <h2 class="section-title">Publications</h2>
+      <div class="pub-list">
+        {publications.map((pub) => (
+          <article class="card pub-card">
+            <div class="card-content">
+              {(pub.publisher || pub.year) && (
+                <div class="pub-meta">
+                  {pub.publisher && <span class="pub-badge">{pub.publisher}</span>}
+                  {pub.year && <span class="card-date">{pub.year}</span>}
+                </div>
+              )}
+              {pub.title && (
+                <h3 class="card-title pub-title">
+                  <a href={pub.paper} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+                </h3>
+              )}
+              {pub.authors && pub.authors.length > 0 && (
+                <p class="pub-authors">
+                  {pub.authors.map((author, i) => (
+                    <>
+                      {author === MY_NAME ? <strong>{author}</strong> : author}
+                      {i < pub.authors!.length - 1 && ', '}
+                    </>
+                  ))}
+                </p>
+              )}
+              {pub.venue && <p class="pub-venue">{pub.venue}</p>}
+              {pub.description && <p class="card-description">{pub.description}</p>}
+              <div class="card-links">
+                <a href={pub.paper} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Read Paper
+                </a>
+                {pub.code && (
+                  <a href={pub.code} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    Code
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="page-section">
+  <h2 class="section-title">Projects</h2>
   <div class="card-grid">
     {sortedProjects.map((project) => (
       <article class="card">
@@ -38,6 +89,11 @@ const sortedProjects = [...projects].sort((a, b) =>
                 GitHub
               </a>
             )}
+            {project.publication && (
+              <a href={project.publication} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                Paper
+              </a>
+            )}
             {project.live && (
               <a href={project.live} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                 Live Demo
@@ -52,9 +108,98 @@ const sortedProjects = [...projects].sort((a, b) =>
   {sortedProjects.length === 0 && (
     <p class="text-muted">No projects yet. Add your first project in <code>src/data/projects.ts</code>.</p>
   )}
+  </section>
 </BaseLayout>
 
 <style>
+  .page-intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  .page-section {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  /* Same heading treatment as the CV page */
+  .section-title {
+    color: var(--color-accent);
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--color-accent);
+  }
+
+  .page-section .card-grid {
+    margin-top: 0;
+  }
+
+  /* Publications */
+  .pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .pub-card .card-content {
+    padding: var(--spacing-lg);
+  }
+
+  .pub-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .pub-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.15em 0.6em;
+    border-radius: 4px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .pub-meta .card-date {
+    margin: 0;
+  }
+
+  .pub-title {
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  .pub-title a {
+    text-decoration: none;
+  }
+
+  .pub-authors {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .pub-authors strong {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .pub-venue {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .pub-card .card-description {
+    margin-top: var(--spacing-sm);
+  }
+
+  /* Shared card bits */
   .card-date {
     font-size: 0.85rem;
     color: var(--color-text-muted);
@@ -64,18 +209,12 @@ const sortedProjects = [...projects].sort((a, b) =>
   .card-links {
     margin-top: var(--spacing-md);
     display: flex;
+    flex-wrap: wrap;
     gap: var(--spacing-sm);
   }
 
   .card-links .btn {
     padding: 0.4em 0.8em;
     font-size: 0.8rem;
-  }
-
-  hr {
-    border: none;
-    height: 1px;
-    background-color: var(--color-border);
-    margin: var(--spacing-md) 0 var(--spacing-xl) 0;
   }
 </style>

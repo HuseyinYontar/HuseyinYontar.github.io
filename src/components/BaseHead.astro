@@ -9,8 +9,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
 const { 
   title, 
-  description = "Huseyin Yontar - Software Developer",
-  image = "/images/og-image.png" 
+  description = "Hüseyin Yontar - Machine Learning Engineer",
+  image = "/images/profile.jpg"
 } = Astro.props;
 ---
 
@@ -43,7 +43,8 @@ const {
 <meta property="og:image" content={new URL(image, Astro.url)} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
+<!-- "summary" (small square image) suits the near-square profile photo -->
+<meta property="twitter:card" content="summary" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
